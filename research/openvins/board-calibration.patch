@@ -1,0 +1,28 @@
+--- a/app/src/main/java/com/openvins/android/MainActivity.kt
++++ b/app/src/main/java/com/openvins/android/MainActivity.kt
+@@ -454,6 +454,7 @@
+     /** Start OpenVINS and the existing synchronized native RGB/IMU/pose writer. */
+     protected fun startEmbeddedScan(): Boolean {
+         if (isRunningOV || !hasRecordFolder || isRecording) return false
++        setAppPrivateFolderJNI(CalibrationRuntime.root(this))
+         trajectoryView?.clearTrajectory()
+         toggleSystemJNI(true)
+         isRunningOV = true
+@@ -473,6 +474,7 @@
+         if (isRecording) {
+             isRecording = false
+             setRecordStateJNI(false)
++            CalibrationRuntime.finish(this)
+         }
+         if (isRunningOV) {
+             isRunningOV = false
+--- a/app/src/main/java/com/openvins/android/Camera2ResView.kt
++++ b/app/src/main/java/com/openvins/android/Camera2ResView.kt
+@@ -191,6 +191,7 @@
+         override fun onCaptureCompleted(session:CameraCaptureSession,
+                                         request:CaptureRequest,
+                                         result:TotalCaptureResult){
++            CalibrationRuntime.capture(result)
+             auditCaptures++
+             val active=result.get(CaptureResult.LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID)
+             if(!active.isNullOrBlank()){

@@ -22,8 +22,8 @@ android {
         applicationId = "dev.rflab.scanner"
         minSdk = 31
         targetSdk = 35
-        versionCode = 27
-        versionName = listOfNotNull("1.3.11-qa.1", revisionLabel).joinToString("+")
+        versionCode = 29
+        versionName = listOfNotNull("1.3.13-qa.1", revisionLabel).joinToString("+")
         manifestPlaceholders["rfLabLabel"] = "RF Lab"
         // Pixel 10 Pro XL: bundle only 64-bit ARM native OpenCV/LiteRT.
         ndk { abiFilters += "arm64-v8a" }
@@ -31,8 +31,8 @@ android {
     buildTypes {
         getByName("debug") {
             if (trackingTest) {
-                applicationIdSuffix = ".trackingsync"
-                manifestPlaceholders["rfLabLabel"] = "RF Lab VIO Sync"
+                applicationIdSuffix = ".trackingqa12"
+                manifestPlaceholders["rfLabLabel"] = "RF Lab VIO QA13"
             } else if (parallelPixelTest) {
                 applicationIdSuffix = ".pixeltest"
                 manifestPlaceholders["rfLabLabel"] = "RF Lab Test"
@@ -61,6 +61,7 @@ dependencies {
     // Share the same OpenCV version and Mat ABI with native OpenVINS.
     implementation(project(":openvins_opencv"))
     implementation(project(":openvins_embed"))
+    implementation("org.apache.commons:commons-math3:3.6.1")
     // OpenVINS MainActivity is an AppCompatActivity subclass: the host
     // compiler needs this superclass on its direct Kotlin compile classpath.
     implementation("androidx.appcompat:appcompat:1.7.0")

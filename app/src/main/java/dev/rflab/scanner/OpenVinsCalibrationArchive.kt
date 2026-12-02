@@ -15,7 +15,7 @@ internal object OpenVinsCalibrationArchive {
     private val configFiles=setOf(
         "estimator_config.yaml","kalibr_imu_chain.yaml",
         "kalibr_imucam_chain.yaml","PIXEL_CALIBRATION_WARNING.txt",
-        "PIXEL_CAMERA_CAPTURE_EVIDENCE.txt")
+        "PIXEL_CAMERA_CAPTURE_EVIDENCE.txt","camera_timing.csv")
 
     fun latest(root:File):File? = root.listFiles()?.filter{
         it.isDirectory && File(it,"vio_camera_trajectory.csv").isFile

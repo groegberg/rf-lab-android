@@ -218,6 +218,7 @@ class OpenVinsScanActivity : com.openvins.android.MainActivity() {
         diagnosticControls.addView(
             button("Messdaten ZIP"){requestCalibrationExport()},
             LinearLayout.LayoutParams(0,dp(39),1f))
+        BoardCalibrationMenu.attach(this, diagnosticControls, startButton)
         root.addView(diagnosticControls,
             LinearLayout.LayoutParams(-1,dp(39)).apply{topMargin=dp(5)})
 
